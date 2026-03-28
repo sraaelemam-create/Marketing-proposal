@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>عرض تسويقي | Esraa H. Elemam × Palme d'Or</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet"/>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Cairo',sans-serif;background:#f7f4ef;color:#1a1a2e;direction:rtl;}
+
+  /* ===== COVER PAGE ===== */
+  .cover{
+    min-height:100vh;
+    background:linear-gradient(145deg,#1a1a2e 0%,#2d1b4e 50%,#1a2a1a 100%);
+    display:flex;flex-direction:column;
+    justify-content:space-between;
+    padding:60px;
+    page-break-after:always;
+    position:relative;overflow:hidden;
+  }
+  .cover::before{
+    content:'';position:absolute;top:-100px;left:-100px;
+    width:500px;height:500px;border-radius:50%;
+    background:radial-gradient(circle,rgba(212,175,55,0.15),transparent 70%);
+  }
+  .cover::after{
+    content:'';position:absolute;bottom:-80px;right:-80px;
+    width:350px;height:350px;border-radius:50%;
+    background:radial-gradient(circle,rgba(107,203,119,0.1),transparent 70%);
+  }
+  .cover-top{position:relative;z-index:2;}
+  .cover-logo{
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.3rem;color:rgba(255,255,255,0.5);letter-spacing:3px;
+    text-transform:uppercase;
+  }
+  .cover-date{color:rgba(255,255,255,0.4);font-size:0.85rem;margin-top:0.4rem;}
+
+  .cover-center{text-align:center;position:relative;z-index:2;}
+  .cover-tag{
+    display:inline-block;padding:0.4rem 1.4rem;
+    border:1px solid rgba(212,175,55,0.5);border-radius:50px;
+    color:#D4AF37;font-size:0.78rem;font-weight:700;letter-spacing:3px;
+    text-transform:uppercase;margin-bottom:2rem;
+  }
+  .cover-title{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(2.8rem,6vw,4.5rem);
+    color:#fff;line-height:1.15;font-weight:700;
+    margin-bottom:1rem;
+  }
+  .cover-title span{color:#D4AF37;}
+  .cover-subtitle{color:rgba(255,255,255,0.55);font-size:1.05rem;line-height:1.8;}
+
+  .cover-divider{
+    width:80px;height:2px;
+    background:linear-gradient(90deg,#D4AF37,transparent);
+    margin:2rem auto;
+  }
+  .cover-client{
+    font-size:1rem;color:rgba(255,255,255,0.7);
+    letter-spacing:1px;
+  }
+  .cover-client strong{color:#D4AF37;}
+
+  .cover-bottom{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    position:relative;z-index:2;
+  }
+  .cover-from{color:rgba(255,255,255,0.5);font-size:0.8rem;}
+  .cover-from strong{color:#fff;display:block;font-size:1rem;margin-bottom:0.2rem;}
+  .cover-badge{
+    background:rgba(212,175,55,0.15);border:1px solid rgba(212,175,55,0.4);
+    border-radius:12px;padding:0.8rem 1.5rem;text-align:center;
+  }
+  .cover-badge-num{font-size:1.8rem;font-weight:900;color:#D4AF37;}
+  .cover-badge-lbl{font-size:0.7rem;color:rgba(255,255,255,0.5);}
+
+  /* ===== CONTENT PAGES ===== */
+  .page{
+    max-width:900px;margin:0 auto;
+    padding:60px 60px 80px;
+    background:#fff;
+    page-break-after:always;
+  }
+  .page:last-child{page-break-after:auto;}
+
+  /* Section header */
+  .sec-num{
+    font-size:0.7rem;font-weight:700;letter-spacing:4px;
+    text-transform:uppercase;color:#D4AF37;margin-bottom:0.5rem;
+  }
+  .sec-title{
+    font-family:'Cormorant Garamond',serif;
+    font-size:2rem;font-weight:700;color:#1a1a2e;
+    margin-bottom:0.5rem;line-height:1.2;
+  }
+  .sec-line{
+    width:50px;height:3px;
+    background:linear-gradient(90deg,#D4AF37,#2d1b4e);
+    border-radius:2px;margin-bottom:2rem;
+  }
+
+  p{color:#3a3a4a;line-height:1.85;font-size:0.95rem;margin-bottom:1rem;}
+  strong{color:#1a1a2e;}
+
+  /* ===== ANALYSIS CARDS ===== */
+  .analysis-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:1.5rem 0;}
+  .a-card{
+    border-radius:16px;padding:1.5rem;
+    border:1px solid rgba(0,0,0,0.06);
+  }
+  .a-card.strength{background:#f0fdf4;border-color:#86efac;}
+  .a-card.weakness{background:#fff7ed;border-color:#fed7aa;}
+  .a-card.opportunity{background:#eff6ff;border-color:#93c5fd;}
+  .a-card.threat{background:#fef2f2;border-color:#fca5a5;}
+
+  .a-card-head{
+    display:flex;align-items:center;gap:0.7rem;
+    font-weight:700;font-size:0.88rem;margin-bottom:1rem;
+    text-transform:uppercase;letter-spacing:1px;
+  }
+  .a-card.strength .a-card-head{color:#15803d;}
+  .a-card.weakness .a-card-head{color:#c2410c;}
+  .a-card.opportunity .a-card-head{color:#1d4ed8;}
+  .a-card.threat .a-card-head{color:#b91c1c;}
+  .a-icon{font-size:1.3rem;}
+
+  .a-items{list-style:none;}
+  .a-items li{
+    font-size:0.85rem;color:#374151;
+    padding:0.4rem 0;border-bottom:1px solid rgba(0,0,0,0.05);
+    display:flex;gap:0.5rem;align-items:flex-start;line-height:1.5;
+  }
+  .a-items li::before{
+    content:'◆';font-size:0.55rem;margin-top:0.35rem;flex-shrink:0;
+  }
+  .a-card.strength .a-items li::before{color:#16a34a;}
+  .a-card.weakness .a-items li::before{color:#ea580c;}
+  .a-card.opportunity .a-items li::before{color:#2563eb;}
+  .a-card.threat .a-items li::before{color:#dc2626;}
+
+  /* ===== METRICS ROW ===== */
+  .metrics{display:flex;gap:1rem;margin:1.5rem 0;}
+  .metric{
+    flex:1;background:#1a1a2e;border-radius:14px;
+    padding:1.3rem;text-align:center;
+  }
+  .metric-num{font-size:1.9rem;font-weight:900;color:#D4AF37;}
+  .metric-lbl{font-size:0.72rem;color:rgba(255,255,255,0.55);margin-top:0.25rem;line-height:1.4;}
+
+  /* ===== SERVICES TABLE ===== */
+  .services{margin:1.5rem 0;}
+  .svc-card{
+    border:1px solid #e5e7eb;border-radius:16px;
+    margin-bottom:1rem;overflow:hidden;
+    transition:all .2s;
+  }
+  .svc-head{
+    display:flex;align-items:center;gap:1rem;
+    padding:1.2rem 1.5rem;
+    background:linear-gradient(135deg,#1a1a2e,#2d1b4e);
+  }
+  .svc-icon{
+    width:44px;height:44px;border-radius:12px;
+    background:rgba(212,175,55,0.2);
+    display:flex;align-items:center;justify-content:center;font-size:1.3rem;
+    flex-shrink:0;
+  }
+  .svc-name{color:#fff;font-weight:700;font-size:1rem;}
+  .svc-tag{
+    margin-right:auto;padding:0.25rem 0.8rem;
+    background:rgba(212,175,55,0.2);border:1px solid rgba(212,175,55,0.4);
+    border-radius:50px;color:#D4AF37;font-size:0.7rem;font-weight:700;
+    letter-spacing:1px;white-space:nowrap;
+  }
+  .svc-body{padding:1.2rem 1.5rem;background:#fafafa;}
+  .svc-desc{font-size:0.88rem;color:#4b5563;line-height:1.75;margin-bottom:0.8rem;}
+  .svc-deliverables{display:flex;flex-wrap:wrap;gap:0.5rem;}
+  .svc-del{
+    background:#f3f4f6;border-radius:50px;
+    padding:0.2rem 0.75rem;font-size:0.75rem;color:#374151;font-weight:600;
+  }
+
+  /* ===== TIMELINE ===== */
+  .timeline{margin:1.5rem 0;position:relative;}
+  .timeline::before{
+    content:'';position:absolute;
+    right:28px;top:0;bottom:0;width:2px;
+    background:linear-gradient(to bottom,#D4AF37,#2d1b4e);
+  }
+  .tl-item{
+    display:flex;gap:1.5rem;align-items:flex-start;
+    margin-bottom:1.5rem;position:relative;
+  }
+  .tl-dot{
+    width:56px;height:56px;border-radius:50%;
+    background:linear-gradient(135deg,#1a1a2e,#2d1b4e);
+    border:3px solid #D4AF37;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.1rem;flex-shrink:0;z-index:2;
+  }
+  .tl-content{
+    background:#fff;border:1px solid #e5e7eb;
+    border-radius:14px;padding:1.2rem 1.5rem;flex:1;
+  }
+  .tl-month{
+    font-size:0.7rem;font-weight:700;letter-spacing:2px;
+    text-transform:uppercase;color:#D4AF37;margin-bottom:0.3rem;
+  }
+  .tl-title{font-size:1rem;font-weight:700;color:#1a1a2e;margin-bottom:0.5rem;}
+  .tl-desc{font-size:0.83rem;color:#6b7280;line-height:1.6;}
+
+  /* ===== RESULTS CARDS ===== */
+  .results{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.5rem 0;}
+  .res-card{
+    text-align:center;padding:1.5rem 1rem;
+    border-radius:14px;border:1px solid #e5e7eb;
+  }
+  .res-icon{font-size:2rem;margin-bottom:0.6rem;}
+  .res-num{
+    font-size:1.6rem;font-weight:900;
+    background:linear-gradient(135deg,#D4AF37,#c8930a);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  }
+  .res-lbl{font-size:0.78rem;color:#6b7280;margin-top:0.3rem;line-height:1.4;}
+
+  /* ===== INVESTMENT TABLE ===== */
+  .inv-table{width:100%;border-collapse:collapse;margin:1.5rem 0;}
+  .inv-table th{
+    background:#1a1a2e;color:#fff;
+    padding:0.9rem 1.2rem;text-align:right;
+    font-size:0.83rem;font-weight:700;letter-spacing:.5px;
+  }
+  .inv-table th:first-child{border-radius:0 12px 0 0;}
+  .inv-table th:last-child{border-radius:12px 0 0 0;}
+  .inv-table td{
+    padding:0.9rem 1.2rem;border-bottom:1px solid #f3f4f6;
+    font-size:0.88rem;color:#374151;
+  }
+  .inv-table tr:hover td{background:#fafafa;}
+  .inv-table tfoot td{
+    font-weight:700;font-size:0.95rem;
+    background:linear-gradient(135deg,rgba(212,175,55,0.1),rgba(45,27,78,0.05));
+    color:#1a1a2e;border-bottom:none;border-top:2px solid #D4AF37;
+  }
+  .pkg-badge{
+    display:inline-block;padding:0.2rem 0.7rem;
+    border-radius:50px;font-size:0.7rem;font-weight:700;
+  }
+  .pkg-rec{background:rgba(212,175,55,0.15);color:#92400e;}
+  .pkg-pro{background:rgba(45,27,78,0.1);color:#2d1b4e;}
+
+  /* ===== WHY ME ===== */
+  .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.5rem 0;}
+  .why-card{
+    display:flex;gap:1rem;align-items:flex-start;
+    background:#f9fafb;border:1px solid #e5e7eb;
+    border-radius:14px;padding:1.2rem;
+  }
+  .why-icon{
+    width:46px;height:46px;border-radius:12px;flex-shrink:0;
+    background:linear-gradient(135deg,#1a1a2e,#2d1b4e);
+    display:flex;align-items:center;justify-content:center;font-size:1.2rem;
+  }
+  .why-title{font-size:0.9rem;font-weight:700;color:#1a1a2e;margin-bottom:0.25rem;}
+  .why-desc{font-size:0.8rem;color:#6b7280;line-height:1.6;}
+
+  /* ===== CTA SECTION ===== */
+  .cta-section{
+    background:linear-gradient(135deg,#1a1a2e,#2d1b4e);
+    border-radius:20px;padding:3rem;text-align:center;
+    margin-top:2rem;
+  }
+  .cta-title{
+    font-family:'Cormorant Garamond',serif;
+    font-size:2.2rem;font-weight:700;color:#fff;margin-bottom:1rem;
+  }
+  .cta-title span{color:#D4AF37;}
+  .cta-sub{color:rgba(255,255,255,0.6);margin-bottom:2rem;line-height:1.8;}
+  .cta-contacts{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;}
+  .cta-item{
+    display:flex;align-items:center;gap:0.6rem;
+    color:rgba(255,255,255,0.8);font-size:0.9rem;
+  }
+  .cta-item span{color:#D4AF37;font-size:1.1rem;}
+
+  /* ===== PAGE HEADER ===== */
+  .page-header{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-bottom:2.5rem;padding-bottom:1.2rem;
+    border-bottom:1px solid #f0ece4;
+  }
+  .ph-logo{
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.1rem;color:#D4AF37;font-weight:700;letter-spacing:1px;
+  }
+  .ph-client{font-size:0.78rem;color:#9ca3af;}
+
+  /* ===== INTRO BOX ===== */
+  .intro-box{
+    background:linear-gradient(135deg,rgba(212,175,55,0.08),rgba(45,27,78,0.06));
+    border:1px solid rgba(212,175,55,0.25);border-radius:16px;
+    padding:1.8rem;margin-bottom:2rem;
+  }
+  .intro-box p{margin:0;font-size:1rem;line-height:1.9;color:#2d2d3a;}
+
+  /* PRINT */
+  @media print{
+    body{background:#fff;}
+    .page{box-shadow:none;margin:0;}
+    .cover{min-height:100vh;}
+  }
+  @media(max-width:700px){
+    .cover{padding:30px;}
+    .page{padding:30px 24px;}
+    .analysis-grid,.why-grid,.results{grid-template-columns:1fr;}
+    .metrics{flex-direction:column;}
+    .cta-contacts{flex-direction:column;align-items:center;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== COVER ===== -->
+<div class="cover">
+  <div class="cover-top">
+    <div class="cover-logo">Esraa H. Elemam</div>
+    <div class="cover-date">مارس 2026 · سري وخاص</div>
+  </div>
+
+  <div class="cover-center">
+    <div class="cover-tag">عرض تسويقي احترافي</div>
+    <h1 class="cover-title">
+      شراكة استراتيجية<br/>
+      مع <span>Palme d'Or</span>
+    </h1>
+    <div class="cover-divider"></div>
+    <p class="cover-subtitle">
+      خطة تسويق رقمي متكاملة لتحويل بالم دور<br/>
+      من براند واعد إلى علامة عطور رائدة في المنطقة
+    </p>
+    <div style="margin-top:1.5rem;">
+      <div class="cover-client">مُعدّ لـ: <strong>فريق بالم دور | Palme d'Or Store</strong></div>
+    </div>
+  </div>
+
+  <div class="cover-bottom">
+    <div class="cover-from">
+      <strong>Esraa H. Elemam</strong>
+      Digital Marketing Manager<br/>
+      +10 سنوات خبرة · مصر والخليج
+    </div>
+    <div style="display:flex;gap:1rem;">
+      <div class="cover-badge">
+        <div class="cover-badge-num">+1000</div>
+        <div class="cover-badge-lbl">عميل ناجح</div>
+      </div>
+      <div class="cover-badge">
+        <div class="cover-badge-num">10K+</div>
+        <div class="cover-badge-lbl">حملة منفذة</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE 1: ANALYSIS ===== -->
+<div class="page">
+  <div class="page-header">
+    <div class="ph-logo">Esraa × Palme d'Or</div>
+    <div class="ph-client">تحليل الوضع الحالي</div>
+  </div>
+
+  <div class="sec-num">01 — تحليل</div>
+  <h2 class="sec-title">أين يقف بالم دور الآن؟</h2>
+  <div class="sec-line"></div>
+
+  <div class="intro-box">
+    <p>
+      بالم دور علامة عطور فاخرة تأسست في دبي وتمتلك متجراً في دبي مول منطقة الأزياء، وتبيع أونلاين عبر منصة سلة للسوق الخليجي. المنتج قوي وآراء العملاء ممتازة، لكن الحضور الرقمي لا يعكس بعد ثقل البراند وجودة المنتج.
+    </p>
+  </div>
+
+  <div class="analysis-grid">
+    <div class="a-card strength">
+      <div class="a-card-head"><span class="a-icon">💚</span> نقاط القوة</div>
+      <ul class="a-items">
+        <li>منتج فاخر بجودة مثبتة وآراء عملاء إيجابية جداً</li>
+        <li>وجود فيزيائي راقٍ في دبي مول منطقة الأزياء</li>
+        <li>تشكيلة منتجات متنوعة (عطور، شعر، منزل، هدايا)</li>
+        <li>قاعدة عملاء وفية ومتكررة</li>
+        <li>برنامج ولاء ومكافآت قائم</li>
+        <li>طرق دفع متعددة تشمل تأجيل الدفع (تابي، تمارا)</li>
+      </ul>
+    </div>
+    <div class="a-card weakness">
+      <div class="a-card-head"><span class="a-icon">🟠</span> نقاط الضعف</div>
+      <ul class="a-items">
+        <li>حضور انستقرام محدود: 17K متابع فقط مقابل براندات مماثلة</li>
+        <li>65 منشور فقط على انستقرام — محتوى غير منتظم</li>
+        <li>غياب استراتيجية محتوى واضحة ومستدامة</li>
+        <li>ضعف SEO وتحسين محركات البحث للمتجر الإلكتروني</li>
+        <li>عدم استغلال قصص نجاح العملاء كمحتوى تسويقي</li>
+        <li>غياب حملات إعادة استهداف (Retargeting) للزوار</li>
+      </ul>
+    </div>
+    <div class="a-card opportunity">
+      <div class="a-card-head"><span class="a-icon">💙</span> الفرص المتاحة</div>
+      <ul class="a-items">
+        <li>سوق العطور الفاخرة في الخليج بنمو متسارع</li>
+        <li>ارتفاع الطلب على الهدايا الفاخرة موسمياً</li>
+        <li>فرص كبيرة في إنفلونسر ماركتينج قطاع العطور</li>
+        <li>التوسع للسوق المصري اللي يطلبه العملاء</li>
+        <li>TikTok Shop كقناة مبيعات ناشئة وقوية</li>
+        <li>محتوى فيديو "Art of Scent" يمكن بناء هوية عليه</li>
+      </ul>
+    </div>
+    <div class="a-card threat">
+      <div class="a-card-head"><span class="a-icon">❤️</span> التهديدات</div>
+      <ul class="a-items">
+        <li>منافسة شديدة من براندات عطور راسخة ومدعومة</li>
+        <li>ارتفاع تكلفة الإعلان في قطاع العطور الفاخر</li>
+        <li>تقليد المنتجات يؤثر على ثقة المستهلك</li>
+        <li>تغير خوارزميات السوشيال ميديا بشكل مستمر</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric">
+      <div class="metric-num">17K</div>
+      <div class="metric-lbl">متابع انستقرام الحالي<br/>(يمكن مضاعفتهم ×5)</div>
+    </div>
+    <div class="metric">
+      <div class="metric-num">65</div>
+      <div class="metric-lbl">منشور إجمالي<br/>(أقل من المطلوب بكثير)</div>
+    </div>
+    <div class="metric">
+      <div class="metric-num">2</div>
+      <div class="metric-lbl">فولوينج فقط<br/>(لا شراكات مرئية)</div>
+    </div>
+    <div class="metric">
+      <div class="metric-num">10M+</div>
+      <div class="metric-lbl">هدف الوصول الشهري<br/>خلال 6 أشهر</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE 2: SERVICES ===== -->
+<div class="page">
+  <div class="page-header">
+    <div class="ph-logo">Esraa × Palme d'Or</div>
+    <div class="ph-client">الخدمات المقترحة</div>
+  </div>
+
+  <div class="sec-num">02 — الخدمات</div>
+  <h2 class="sec-title">ماذا سأقدم لبالم دور؟</h2>
+  <div class="sec-line"></div>
+
+  <p>خطة تسويقية متكاملة تشمل كل المحاور التي يحتاجها البراند للنمو السريع والمستدام في السوق الخليجي:</p>
+
+  <div class="services">
+
+    <div class="svc-card">
+      <div class="svc-head">
+        <div class="svc-icon">📱</div>
+        <div class="svc-name">إدارة السوشيال ميديا</div>
+        <div class="svc-tag">أساسي</div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-desc">إعادة بناء استراتيجية المحتوى على انستقرام وتيك توك وسناب شات بشكل احترافي يعكس فخامة البراند. جدول نشر منتظم مع محتوى إبداعي يبرز "فن الرائحة" ويبني مجتمعاً متفاعلاً ومتنامياً.</div>
+        <div class="svc-deliverables">
+          <span class="svc-del">20 منشور/شهر</span>
+          <span class="svc-del">8 ريلز/شهر</span>
+          <span class="svc-del">استراتيجية هاشتاق</span>
+          <span class="svc-del">تقارير شهرية</span>
+          <span class="svc-del">إدارة التعليقات</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="svc-card">
+      <div class="svc-head">
+        <div class="svc-icon">🎯</div>
+        <div class="svc-name">الإعلانات الممولة (Meta & Google)</div>
+        <div class="svc-tag">أساسي</div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-desc">تصميم وإدارة حملات إعلانية مدفوعة على Meta Ads وGoogle Ads مع استهداف دقيق لمحبي العطور الفاخرة في السعودية والإمارات وباقي الخليج، مع تحسين مستمر لتحقيق أعلى ROI وتكلفة اقتناء منخفضة.</div>
+        <div class="svc-deliverables">
+          <span class="svc-del">حملات مبيعات</span>
+          <span class="svc-del">Retargeting</span>
+          <span class="svc-del">Lookalike Audience</span>
+          <span class="svc-del">A/B Testing</span>
+          <span class="svc-del">تقرير أداء أسبوعي</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="svc-card">
+      <div class="svc-head">
+        <div class="svc-icon">🌟</div>
+        <div class="svc-name">تسويق المؤثرين (Influencer Marketing)</div>
+        <div class="svc-tag">نمو سريع</div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-desc">اختيار وإدارة شراكات مع مؤثرين في مجال الرفاهية والعطور في الخليج لإيصال البراند لجمهور أوسع وبناء مصداقية أقوى. التركيز على Micro وMid-tier influencers لأعلى معدل تفاعل مع تكلفة معقولة.</div>
+        <div class="svc-deliverables">
+          <span class="svc-del">اختيار المؤثرين</span>
+          <span class="svc-del">إدارة التعاون</span>
+          <span class="svc-del">4-8 مؤثر/شهر</span>
+          <span class="svc-del">قياس الأداء</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="svc-card">
+      <div class="svc-head">
+        <div class="svc-icon">🔍</div>
+        <div class="svc-name">SEO وتحسين المتجر الإلكتروني</div>
+        <div class="svc-tag">استثمار طويل</div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-desc">تحسين ظهور المتجر في نتائج البحث العربية لكلمات مثل "عطور فاخرة"، "عطر ثابت"، "عطور دبي"، مع تحسين تجربة المستخدم والـ Product pages لرفع معدل التحويل.</div>
+        <div class="svc-deliverables">
+          <span class="svc-del">On-page SEO</span>
+          <span class="svc-del">كلمات مفتاحية</span>
+          <span class="svc-del">تحسين وصف المنتجات</span>
+          <span class="svc-del">تقرير شهري</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="svc-card">
+      <div class="svc-head">
+        <div class="svc-icon">🎨</div>
+        <div class="svc-name">إنتاج المحتوى والتصميم</div>
+        <div class="svc-tag">إبداعي</div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-desc">تصميم محتوى بصري فاخر يعكس هوية "Art of Scent" — من إنفوجرافيك وسوشيال ميديا بوستات لفيديوهات قصيرة جذابة على ريلز وتيك توك، مع الحفاظ على الهوية البصرية الموحدة للبراند.</div>
+        <div class="svc-deliverables">
+          <span class="svc-del">تصاميم سوشيال</span>
+          <span class="svc-del">ريلز وتيك توك</span>
+          <span class="svc-del">بانرات إعلانية</span>
+          <span class="svc-del">محتوى المواسم</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== PAGE 3: PLAN & TIMELINE ===== -->
+<div class="page">
+  <div class="page-header">
+    <div class="ph-logo">Esraa × Palme d'Or</div>
+    <div class="ph-client">خطة العمل</div>
+  </div>
+
+  <div class="sec-num">03 — الخطة</div>
+  <h2 class="sec-title">خارطة طريق النمو</h2>
+  <div class="sec-line"></div>
+
+  <p>خطة عمل مدروسة على 3 مراحل خلال 6 أشهر، تبدأ بالأساسيات وتتصاعد تدريجياً نحو النمو المتسارع:</p>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot">🔧</div>
+      <div class="tl-content">
+        <div class="tl-month">الشهر الأول — مرحلة التأسيس</div>
+        <div class="tl-title">Audit · Strategy · Setup</div>
+        <div class="tl-desc">
+          تحليل شامل للوضع الحالي (حسابات، موقع، حملات). بناء استراتيجية محتوى مخصصة لبالم دور. إعداد Pixel وحسابات الإعلانات. تطوير الهوية البصرية على السوشيال ميديا. تحديد الجمهور المستهدف بدقة.
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">🚀</div>
+      <div class="tl-content">
+        <div class="tl-month">الشهران 2-3 — مرحلة الانطلاق</div>
+        <div class="tl-title">Launch · Test · Optimize</div>
+        <div class="tl-desc">
+          إطلاق حملات إعلانية تجريبية مع A/B Testing. بدء جدول المحتوى المنتظم. تفعيل أول دفعة مؤثرين. إطلاق حملات Retargeting. مراقبة النتائج وضبط الاستراتيجية بناءً على البيانات.
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">📈</div>
+      <div class="tl-content">
+        <div class="tl-month">الشهران 4-5 — مرحلة التسارع</div>
+        <div class="tl-title">Scale · Grow · Convert</div>
+        <div class="tl-desc">
+          مضاعفة الميزانيات على الحملات الأكثر أداءً. توسيع شبكة المؤثرين. إطلاق حملات موسمية مخصصة (رمضان، الأعياد، عيد الأم). تفعيل Email Marketing وبرنامج الولاء.
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">🏆</div>
+      <div class="tl-content">
+        <div class="tl-month">الشهر 6 — مرحلة الحصاد</div>
+        <div class="tl-title">Review · Report · Renew</div>
+        <div class="tl-desc">
+          تقرير شامل بالنتائج المحققة مقابل الأهداف. مقارنة مؤشرات الأداء قبل وبعد. وضع استراتيجية النصف الثاني من العام بناءً على الدروس المستفادة.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-num" style="margin-top:2rem;">النتائج المتوقعة</div>
+  <h3 class="sec-title" style="font-size:1.5rem;">ماذا ستحقق بالم دور؟</h3>
+  <div class="sec-line"></div>
+
+  <div class="results">
+    <div class="res-card">
+      <div class="res-icon">👥</div>
+      <div class="res-num">×5</div>
+      <div class="res-lbl">مضاعفة المتابعين<br/>من 17K إلى 85K+</div>
+    </div>
+    <div class="res-card">
+      <div class="res-icon">📊</div>
+      <div class="res-num">300%</div>
+      <div class="res-lbl">زيادة الوصول<br/>العضوي للموقع</div>
+    </div>
+    <div class="res-card">
+      <div class="res-icon">🛒</div>
+      <div class="res-num">↑40%</div>
+      <div class="res-lbl">زيادة معدل<br/>التحويل في المتجر</div>
+    </div>
+    <div class="res-card">
+      <div class="res-icon">💰</div>
+      <div class="res-num">3x</div>
+      <div class="res-lbl">عائد على الإنفاق<br/>الإعلاني (ROAS)</div>
+    </div>
+    <div class="res-card">
+      <div class="res-icon">🌍</div>
+      <div class="res-num">10M+</div>
+      <div class="res-lbl">وصول شهري<br/>للمحتوى</div>
+    </div>
+    <div class="res-card">
+      <div class="res-icon">⭐</div>
+      <div class="res-num">↑60%</div>
+      <div class="res-lbl">زيادة التفاعل<br/>مع المحتوى</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE 4: INVESTMENT + CTA ===== -->
+<div class="page">
+  <div class="page-header">
+    <div class="ph-logo">Esraa × Palme d'Or</div>
+    <div class="ph-client">الاستثمار والتعاون</div>
+  </div>
+
+  <div class="sec-num">04 — الاستثمار</div>
+  <h2 class="sec-title">باقات التعاون</h2>
+  <div class="sec-line"></div>
+
+  <p>ثلاث باقات مرنة تناسب احتياجات بالم دور في أي مرحلة من مراحل النمو:</p>
+
+  <table class="inv-table">
+    <thead>
+      <tr>
+        <th>الخدمة</th>
+        <th style="text-align:center;">الباقة الأساسية</th>
+        <th style="text-align:center;">الباقة المميزة ⭐</th>
+        <th style="text-align:center;">الباقة الشاملة</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>إدارة السوشيال ميديا</strong></td>
+        <td style="text-align:center;">✅ (منصتان)</td>
+        <td style="text-align:center;">✅ (3 منصات)</td>
+        <td style="text-align:center;">✅ (5 منصات)</td>
+      </tr>
+      <tr>
+        <td><strong>الإعلانات الممولة</strong></td>
+        <td style="text-align:center;">Meta فقط</td>
+        <td style="text-align:center;">Meta + Google</td>
+        <td style="text-align:center;">Meta + Google + TikTok</td>
+      </tr>
+      <tr>
+        <td><strong>تسويق المؤثرين</strong></td>
+        <td style="text-align:center;">❌</td>
+        <td style="text-align:center;">✅ (4/شهر)</td>
+        <td style="text-align:center;">✅ (8/شهر)</td>
+      </tr>
+      <tr>
+        <td><strong>تحسين SEO</strong></td>
+        <td style="text-align:center;">أساسي</td>
+        <td style="text-align:center;">متقدم</td>
+        <td style="text-align:center;">متقدم + محتوى</td>
+      </tr>
+      <tr>
+        <td><strong>إنتاج المحتوى والتصميم</strong></td>
+        <td style="text-align:center;">10 قطعة/شهر</td>
+        <td style="text-align:center;">20 قطعة/شهر</td>
+        <td style="text-align:center;">30 قطعة/شهر</td>
+      </tr>
+      <tr>
+        <td><strong>تقارير الأداء</strong></td>
+        <td style="text-align:center;">شهري</td>
+        <td style="text-align:center;">أسبوعي</td>
+        <td style="text-align:center;">أسبوعي + لايف داشبورد</td>
+      </tr>
+      <tr>
+        <td><strong>الرسوم الشهرية</strong></td>
+        <td style="text-align:center;"><span class="pkg-badge pkg-pro">يُحدَّد عند التواصل</span></td>
+        <td style="text-align:center;"><span class="pkg-badge pkg-rec">يُحدَّد عند التواصل</span></td>
+        <td style="text-align:center;"><span class="pkg-badge pkg-pro">يُحدَّد عند التواصل</span></td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <td colspan="4" style="font-size:0.78rem;font-weight:400;color:#6b7280;padding-top:0.7rem;">
+          ملاحظة: الأسعار تُحدد بعد الاطلاع على الأهداف التفصيلية والميزانية الإعلانية المتاحة. ميزانية الإعلانات الممولة منفصلة عن رسوم الإدارة.
+        </td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <div class="sec-num" style="margin-top:2.5rem;">05 — لماذا أنا؟</div>
+  <h2 class="sec-title">ما الذي يميز هذا التعاون؟</h2>
+  <div class="sec-line"></div>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🏆</div>
+      <div>
+        <div class="why-title">خبرة حقيقية موثقة</div>
+        <div class="why-desc">10+ سنوات، +1000 عميل، 10K+ حملة منفذة في السوق المصري والخليجي. أرقام حقيقية لا وعود فارغة.</div>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">📈</div>
+      <div>
+        <div class="why-title">نتائج استثنائية مثبتة</div>
+        <div class="why-desc">مبيعات عقارية بـ10M+، 250K تحميل تطبيق، 10M مشاهدة شهرية، 5M متابع — أرقام تتكلم عن نفسها.</div>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🎨</div>
+      <div>
+        <div class="why-title">تسويق + تصميم في شخص واحد</div>
+        <div class="why-desc">خبرة في الجرافيك ديزاين تعني محتوى بصري فاخر يناسب هوية بالم دور دون الحاجة لفريق منفصل.</div>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🌍</div>
+      <div>
+        <div class="why-title">فهم عميق للسوق الخليجي</div>
+        <div class="why-desc">خبرة مباشرة مع عملاء سعوديين وإماراتيين وخليجيين — أفهم ثقافة المستهلك وكيف يفكر وماذا يريد.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <h2 class="cta-title">هل أنتم مستعدون لأخذ<br/><span>بالم دور</span> للمستوى التالي؟</h2>
+    <p class="cta-sub">
+      هذا العرض صالح لمدة 30 يوم من تاريخ الإرسال.<br/>
+      تواصلوا معي لنبدأ بجلسة استراتيجية مجانية لمدة 30 دقيقة نناقش فيها أهدافكم التفصيلية.
+    </p>
+    <div class="cta-contacts">
+      <div class="cta-item"><span>📧</span> sraaelemam@gmail.com</div>
+      <div class="cta-item"><span>📱</span> واتساب: 201004725165 x+</div>
+      <div class="cta-item"><span>💼</span> linkedin.com/in/esraa</div>
+    </div>
+    <div style="margin-top:1.5rem;color:rgba(255,255,255,0.35);font-size:0.75rem;">
+      Esraa H. Elemam · Digital Marketing Manager · مصر والخليج
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
